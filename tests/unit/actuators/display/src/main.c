@@ -180,7 +180,8 @@ ZTEST(zbook_display, test_flush_erases_status_bar_without_icons)
 	zassert_equal(mock_display.rect.calls, 1);
 	zassert_equal(mock_display.rect.top, 0);
 	zassert_equal(mock_display.rect.left, 0);
-	zassert_equal(mock_display.rect.height, CONFIG_ZBOOK_INTERFACE_ACTUATOR_DISPLAY_STATUS_BAR_H - 1);
+	zassert_equal(mock_display.rect.height,
+		      CONFIG_ZBOOK_INTERFACE_ACTUATOR_DISPLAY_STATUS_BAR_H - 1);
 	zassert_equal(mock_display.rect.width, SCR_W - 1);
 	zassert_true(mock_display.rect.filled);
 	zassert_equal(mock_display.bitmap.calls, 0);

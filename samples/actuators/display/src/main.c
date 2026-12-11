@@ -42,8 +42,8 @@ static void draw_circles_frame(void)
 
 	zbook_display_set_draw_mode(ZBOOK_DISPLAY_PIXEL_WHITE);
 	for (uint8_t radius = 28; radius <= 30; radius++) {
-		zbook_display_draw_circle(CONFIG_ZBOOK_INTERFACE_DISPLAY_VISIBLE_W / 2, CONFIG_ZBOOK_INTERFACE_DISPLAY_VISIBLE_H / 2,
-					  radius);
+		zbook_display_draw_circle(CONFIG_ZBOOK_INTERFACE_DISPLAY_VISIBLE_W / 2,
+					  CONFIG_ZBOOK_INTERFACE_DISPLAY_VISIBLE_H / 2, radius);
 	}
 
 	zbook_display_set_draw_mode(ZBOOK_DISPLAY_PIXEL_INVERT);
@@ -57,8 +57,8 @@ static void draw_shapes_frame(void)
 {
 	zbook_display_clear();
 
-	zbook_display_draw_rect(0, 0, CONFIG_ZBOOK_INTERFACE_DISPLAY_VISIBLE_H - 1, CONFIG_ZBOOK_INTERFACE_DISPLAY_VISIBLE_W - 1,
-				false);
+	zbook_display_draw_rect(0, 0, CONFIG_ZBOOK_INTERFACE_DISPLAY_VISIBLE_H - 1,
+				CONFIG_ZBOOK_INTERFACE_DISPLAY_VISIBLE_W - 1, false);
 	zbook_display_draw_rect(8, 8, 20, 30, true);
 	zbook_display_draw_line(48, 8, 118, 28);
 	zbook_display_draw_line(48, 28, 118, 8);

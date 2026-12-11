@@ -75,7 +75,8 @@ void zbook_display_draw_status_bar(void)
 	const uint8_t *bmp;
 
 	display_set_draw_mode(DISPLAY_PIXEL_BLACK);
-	display_draw_rect(0, 0, CONFIG_ZBOOK_INTERFACE_ACTUATOR_DISPLAY_STATUS_BAR_H - 1, SCR_W - 1, true);
+	display_draw_rect(0, 0, CONFIG_ZBOOK_INTERFACE_ACTUATOR_DISPLAY_STATUS_BAR_H - 1, SCR_W - 1,
+			  true);
 	display_set_draw_mode(DISPLAY_PIXEL_WHITE);
 
 	for (unsigned int i = 0; i < ZBOOK_DISPLAY_ICON_AMOUNT; i++) {
