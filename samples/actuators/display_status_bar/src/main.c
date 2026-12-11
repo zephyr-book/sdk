@@ -18,7 +18,7 @@
 #include <zephyr/sys/util.h>
 
 #define STEP_TIME_MS 1500
-#define MENU_TOP     (ZBOOK_DISPLAY_STATUS_BAR_H + 3)
+#define MENU_TOP     (CONFIG_ZBOOK_INTERFACE_ACTUATOR_DISPLAY_STATUS_BAR_H + 3)
 #define MENU_ROW_H   11
 
 struct step {

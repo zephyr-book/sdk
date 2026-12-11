@@ -18,18 +18,6 @@
 #include <stdint.h>
 
 /**
- * @brief Width of the visible area of the display, in pixels.
- *
- */
-#define ZBOOK_DISPLAY_VISIBLE_W 126
-
-/**
- * @brief Height of the visible area of the display, in pixels.
- *
- */
-#define ZBOOK_DISPLAY_VISIBLE_H 64
-
-/**
  * @brief Enumera os modos de desenho.
  */
 enum zbook_display_draw_mode {
@@ -39,11 +27,6 @@ enum zbook_display_draw_mode {
 };
 
 #if CONFIG_ZBOOK_INTERFACE_ACTUATOR_DISPLAY_STATUS_BAR
-
-/**
- * @brief Height of the status bar, in pixels. Matches the yellow zone of the panel.
- */
-#define ZBOOK_DISPLAY_STATUS_BAR_H 16
 
 /**
  * @brief Highest Wi-Fi signal level, drawn with every arc lit.

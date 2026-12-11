@@ -73,6 +73,14 @@ config ZBOOK_INTERFACE_ACTUATORS_DISPLAY
             Contrast applied by zbook_display_init() right after the driver
             is initialized. 128 matches the driver default.
 
+        config ZBOOK_INTERFACE_DISPLAY_VISIBLE_W
+        int "Width if visible area od the display in pixels"
+        default 126
+        
+        config ZBOOK_INTERFACE_DISPLAY_VISIBLE_H
+        int "Height of the visible area of the display in pixels"
+        default 64
+
         config ZBOOK_INTERFACE_ACTUATORS_DISPLAY_ASSETS
             bool "Enable display assets"
             default n
@@ -88,8 +96,15 @@ config ZBOOK_INTERFACE_ACTUATORS_DISPLAY
             Draw the status bar (Wi-Fi, Bluetooth, MicroSD and error icons)
             in the top 16 rows on every zbook_display_flush(). Without it,
             the whole screen is left to the application.
-  endmenu
 
+        menu "ZBook Interface Display - Status Bar"
+            depends on ZBOOK_INTERFACE_ACTUATOR_DISPLAY_STATUS_BAR
+
+            config ZBOOK_INTERFACE_ACTUATOR_DISPLAY_STATUS_BAR_H
+            int "Status bar height in pixel"
+            default 16
+        endmenu
+  endmenu
 endmenu
 
 if ZBOOK_INTERFACE_ACTUATORS_LED

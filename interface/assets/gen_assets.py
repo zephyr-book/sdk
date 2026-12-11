@@ -125,10 +125,6 @@ def render_h(bitmaps):
         "",
         "#include <stdint.h>",
         "",
-        "#ifdef __cplusplus",
-        'extern "C" {',
-        "#endif",
-        "",
     ]
     
     for macro_prefix, width, height, symbols in bitmaps:
@@ -147,9 +143,9 @@ def render_h(bitmaps):
                 f"extern const uint8_t {symbol}[];",
             ]
         lines.append("")
-        
-    lines += ["#ifdef __cplusplus", "}", "#endif", "", "#endif /* ZBOOK_ASSETS_H */", ""]
-    
+
+    lines += ["#endif /* ZBOOK_ASSETS_H */", ""]
+
     return "\n".join(lines)
 
 

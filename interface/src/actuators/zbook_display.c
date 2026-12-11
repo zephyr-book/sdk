@@ -103,8 +103,8 @@ static void flush_vram(void)
 #if CONFIG_ZBOOK_INTERFACE_ACTUATORS_DISPLAY_ASSETS
 static void draw_logo(void)
 {
-	const uint8_t top = (ZBOOK_DISPLAY_VISIBLE_H - ZBOOK_LOGO_H) / 2;
-	const uint8_t left = (ZBOOK_DISPLAY_VISIBLE_W - ZBOOK_LOGO_W) / 2;
+	const uint8_t top = (CONFIG_ZBOOK_INTERFACE_DISPLAY_VISIBLE_H - ZBOOK_LOGO_H) / 2;
+	const uint8_t left = (CONFIG_ZBOOK_INTERFACE_DISPLAY_VISIBLE_W - ZBOOK_LOGO_W) / 2;
 
 	display_clear();
 	display_draw_bitmap(zbook_logo, top, left, ZBOOK_LOGO_W, ZBOOK_LOGO_H, 1);

@@ -72,13 +72,14 @@ static const uint8_t *icon_bitmap(enum zbook_display_icon icon)
 void zbook_display_draw_status_bar(void)
 {
 	uint8_t left = SCR_W - STATUS_BAR_RIGHT_MARGIN;
+	const uint8_t *bmp;
 
 	display_set_draw_mode(DISPLAY_PIXEL_BLACK);
-	display_draw_rect(0, 0, ZBOOK_DISPLAY_STATUS_BAR_H - 1, SCR_W - 1, true);
+	display_draw_rect(0, 0, CONFIG_ZBOOK_INTERFACE_ACTUATOR_DISPLAY_STATUS_BAR_H - 1, SCR_W - 1, true);
 	display_set_draw_mode(DISPLAY_PIXEL_WHITE);
 
 	for (unsigned int i = 0; i < ZBOOK_DISPLAY_ICON_AMOUNT; i++) {
-		const uint8_t *bmp = icon_bitmap(i);
+		bmp = icon_bitmap(i);
 
 		if (bmp == NULL) {
 			continue;
