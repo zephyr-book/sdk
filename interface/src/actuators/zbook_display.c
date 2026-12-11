@@ -15,6 +15,14 @@
 #include "actuators/zbook_display.h"
 #include "display.h"
 
+#if CONFIG_ZBOOK_INTERFACE_ACTUATORS_DISPLAY_ASSETS
+#include <zephyr/kernel.h>
+
+#include "actuators/assets/assets.h"
+
+#define LOGO_TIME_MS 3000
+#endif
+
 #define SSD1306_MODE                                                                               \
 	(IS_ENABLED(CONFIG_OLED_DISPLAY_I2C) &&                                                    \
 	 DT_NODE_HAS_COMPAT(DT_CHOSEN(zephyr_display), solomon_ssd1306))
@@ -79,6 +87,10 @@ static const enum display_draw_mode draw_mode_map[] = {
 	[ZBOOK_DISPLAY_PIXEL_INVERT] = DISPLAY_PIXEL_INVERT,
 };
 
+#if CONFIG_ZBOOK_INTERFACE_ACTUATOR_DISPLAY_STATUS_BAR
+static enum zbook_display_draw_mode current_mode = ZBOOK_DISPLAY_PIXEL_WHITE;
+#endif
+
 static void flush_vram(void)
 {
 	display_flush();
@@ -87,6 +99,25 @@ static void flush_vram(void)
 	ssd1306_clear_unwritten_cols();
 #endif
 }
+
+#if CONFIG_ZBOOK_INTERFACE_ACTUATORS_DISPLAY_ASSETS
+static void draw_logo(void)
+{
+	const uint8_t top = (CONFIG_ZBOOK_INTERFACE_DISPLAY_VISIBLE_H - ZBOOK_LOGO_H) / 2;
+	const uint8_t left = (CONFIG_ZBOOK_INTERFACE_DISPLAY_VISIBLE_W - ZBOOK_LOGO_W) / 2;
+
+	display_clear();
+	display_draw_bitmap(zbook_logo, top, left, ZBOOK_LOGO_W, ZBOOK_LOGO_H, 1);
+	display_print((const uint8_t *)"P@2", top + 10, left + ((ZBOOK_LOGO_W - 17) / 2),
+		      FONT_SIZE_7, 1);
+
+	flush_vram();
+
+	k_msleep(LOGO_TIME_MS);
+
+	display_clear();
+}
+#endif
 
 void zbook_display_init(void)
 {
@@ -98,6 +129,10 @@ void zbook_display_init(void)
 
 #if !CONFIG_DISPLAY_VIRTUAL
 	display_set_contrast(CONFIG_ZBOOK_INTERFACE_DISPLAY_INIT_CONTRAST);
+#endif
+
+#if CONFIG_ZBOOK_INTERFACE_ACTUATORS_DISPLAY_ASSETS
+	draw_logo();
 #endif
 }
 
@@ -118,6 +153,11 @@ void zbook_display_clear(void)
 
 void zbook_display_flush(void)
 {
+#if CONFIG_ZBOOK_INTERFACE_ACTUATOR_DISPLAY_STATUS_BAR
+	zbook_display_draw_status_bar();
+	display_set_draw_mode(draw_mode_map[current_mode]);
+#endif
+
 	flush_vram();
 }
 
@@ -161,6 +201,10 @@ void zbook_display_set_draw_mode(enum zbook_display_draw_mode mode)
 	if ((unsigned int)mode >= ARRAY_SIZE(draw_mode_map)) {
 		return;
 	}
+
+#if CONFIG_ZBOOK_INTERFACE_ACTUATOR_DISPLAY_STATUS_BAR
+	current_mode = mode;
+#endif
 
 	display_set_draw_mode(draw_mode_map[mode]);
 }
